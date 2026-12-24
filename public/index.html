@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>观象 · 八字排盘 · 六爻起卦 · 姻缘推演</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="paper-noise" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#bazi" data-tab-link="bazi" aria-label="观象 首页">
+      <span class="seal">观象</span>
+      <span class="brand-text">
+        <strong>观象</strong>
+        <small>八字排盘 · 六爻起卦 · 姻缘推演</small>
+      </span>
+    </a>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="功能导航">
+      <button class="tab active" data-tab="bazi" role="tab" aria-selected="true">八字排盘</button>
+      <button class="tab" data-tab="liuyao" role="tab" aria-selected="false">六爻起卦</button>
+      <button class="tab" data-tab="pair" role="tab" aria-selected="false">姻缘合婚</button>
+      <button class="tab" data-tab="single" role="tab" aria-selected="false">个人姻缘</button>
+      <button class="tab" data-tab="guide" role="tab" aria-selected="false">使用教程</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==================== 八字排盘 ==================== -->
+  <section class="panel active" id="panel-bazi" role="tabpanel">
+    <div class="module-intro">
+      <div class="intro-mark">壹</div>
+      <div class="intro-text">
+        <h2>八字排盘</h2>
+        <p>以出生年月日时排四柱八字，看五行旺衰、十神格局与大运流年。</p>
+      </div>
+      <button type="button" class="intro-guide" data-tab="guide">不会用？看教程 →</button>
+    </div>
+    <div class="card" id="bazi-form"></div>
+    <div class="result-zone" id="bazi-result"></div>
+  </section>
+
+  <!-- ==================== 六爻起卦 ==================== -->
+  <section class="panel" id="panel-liuyao" role="tabpanel">
+    <div class="module-intro">
+      <div class="intro-mark">贰</div>
+      <div class="intro-text">
+        <h2>六爻起卦</h2>
+        <p>铜钱摇卦、时间起卦、报数起卦或手动装卦，自动装纳甲、六亲、六神、世应，并按传统规则断卦。</p>
+      </div>
+      <button type="button" class="intro-guide" data-tab="guide">不会用？看教程 →</button>
+    </div>
+    <div class="card" id="liuyao-form"></div>
+    <div class="result-zone" id="liuyao-result"></div>
+  </section>
+
+  <!-- ==================== 姻缘合婚 ==================== -->
+  <section class="panel" id="panel-pair" role="tabpanel">
+    <div class="module-intro">
+      <div class="intro-mark">叁</div>
+      <div class="intro-text">
+        <h2>姻缘合婚</h2>
+        <p>输入两人的出生信息，从日柱天干、夫妻宫、生肖年支、五行互补、配偶星五个维度合盘打分。</p>
+      </div>
+      <button type="button" class="intro-guide" data-tab="guide">不会用？看教程 →</button>
+    </div>
+    <div class="card" id="pair-form"></div>
+    <div class="result-zone" id="pair-result"></div>
+  </section>
+
+  <!-- ==================== 个人姻缘 ==================== -->
+  <section class="panel" id="panel-single" role="tabpanel">
+    <div class="module-intro">
+      <div class="intro-mark">肆</div>
+      <div class="intro-text">
+        <h2>个人姻缘</h2>
+        <p>看配偶星、夫妻宫、桃花与红鸾天喜，推演正缘特征与未来十年姻缘流年。</p>
+      </div>
+      <button type="button" class="intro-guide" data-tab="guide">不会用？看教程 →</button>
+    </div>
+    <div class="card" id="single-form"></div>
+    <div class="result-zone" id="single-result"></div>
+  </section>
+
+  <!-- ==================== 使用教程 ==================== -->
+  <section class="panel" id="panel-guide" role="tabpanel">
+    <div class="module-intro">
+      <div class="intro-mark">导</div>
+      <div class="intro-text">
+        <h2>使用教程</h2>
+        <p>从零上手：三步学会排八字、摇卦、看姻缘，附术语速查与常见问题。</p>
+      </div>
+    </div>
+    <div id="guide-body"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>观象 · 命理推演</span><span class="dot">·</span><span>纯规则引擎，离线运行</span><span class="dot">·</span><span>内容仅为传统文化展示与娱乐参考</span>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<!-- 纯前端离线规则引擎（无外部依赖，浏览器内直接推算） -->
+<script src="js/data.js"></script>
+<script src="js/constants.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/bazi.js"></script>
+<script src="js/liuyao.js"></script>
+<script src="js/marriage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

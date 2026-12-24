@@ -1,0 +1,10 @@
+.venv
+.pytest_cache
+.claude
+**/__pycache__
+*.pyc
+tests
+run.sh
+README.md
+requirements-dev.txt
+.vercel
