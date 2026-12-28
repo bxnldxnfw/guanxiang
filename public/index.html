@@ -116,16 +116,42 @@
 <script src="js/liuyao.js"></script>
 <script src="js/marriage.js"></script>
 <script src="app.js"></script>
-<!-- 访问统计：不蒜子（免注册；仅在线上域名加载——本地 localhost 会被它返回占位数字；
-     若统计服务不可达，计数区域保持隐藏，不影响任何主功能） -->
+<!-- 访问统计：不蒜子（免注册；仅在线上域名加载——本地 localhost 会被它返回占位数字）。
+     服务偶发 502，这里自行请求其 JSONP 接口并在失败时自动重试，成功才显示计数；
+     多次重试仍失败则计数区保持隐藏，不影响任何主功能。 -->
 <script>
 (function () {
   var h = location.hostname;
   if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '' || location.protocol === 'file:') return;
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-  document.head.appendChild(s);
+  var KEYS = ['site_pv', 'site_uv'];
+  var MAX_TRIES = 4;
+  var tries = 0;
+  function show(data) {
+    KEYS.forEach(function (k) {
+      var v = document.getElementById('busuanzi_value_' + k);
+      var c = document.getElementById('busuanzi_container_' + k);
+      if (v && data && data[k] != null) v.textContent = data[k];
+      if (c) c.style.display = 'inline';
+    });
+  }
+  function attempt() {
+    tries += 1;
+    var cb = 'BusuanziCallback_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    var done = false;
+    window[cb] = function (data) { done = true; try { show(data); } catch (e) {} };
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://busuanzi.ibruce.info/busuanzi?jsonpCallback=' + cb;
+    s.referrerPolicy = 'no-referrer-when-downgrade';
+    document.head.appendChild(s);
+    setTimeout(function () {
+      if (done) return;
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+      if (tries < MAX_TRIES) attempt();
+    }, 2200 + tries * 600);
+  }
+  attempt();
 })();
 </script>
 </body>
